@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fiverr design system */
+  --color-premium-orange: #1DBF73;
+  --color-premium-black: #222325;
+  --color-premium-gray-50: #FAFAFA;
+  --color-premium-gray-100: #F5F5F5;
+  --color-premium-gray-200: #E4E5E7;
+  --color-premium-gray-300: #C5C6C9;
+  --color-premium-gray-400: #95979D;
+  --color-premium-gray-500: #74767E;
+  --color-premium-gray-600: #62646A;
+  --color-premium-gray-700: #404145;
+  --color-premium-gray-800: #2E2F33;
+  --color-premium-gray-900: #1E1F22;
+  --font-sans: 'Inter', sans-serif;
+  --radius-premium: 8px;
+  --shadow-premium: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-premium-hover: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Dark mode: override CSS variables ───────────────────────────────────── */
+html.dark {
+  --color-premium-black: #EBEBEB;
+  --color-premium-gray-50: #1A1B1C;
+  --color-premium-gray-100: #222325;
+  --color-premium-gray-200: #2E2F33;
+  --color-premium-gray-300: #404145;
+  --color-premium-gray-400: #62646A;
+  --color-premium-gray-500: #74767E;
+  --color-premium-gray-600: #95979D;
+  --color-premium-gray-700: #C5C6C9;
+  --color-premium-gray-800: #E4E5E7;
+  --color-premium-gray-900: #F5F5F5;
+  --shadow-premium: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-premium-hover: 0 4px 12px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* ── Dark mode: white surfaces → dark surfaces ───────────────────────────── */
+html.dark .bg-white { background-color: #2E2F33; }
+html.dark .border-white { border-color: rgba(255,255,255,0.08); }
+
+/* ── Dark mode: component overrides ─────────────────────────────────────── */
+html.dark .premium-card {
+  background-color: #2E2F33;
+  border-color: #404145;
+}
+html.dark .premium-button-secondary {
+  background-color: #2E2F33;
+  color: #C5C6C9;
+  border-color: #404145;
+}
+html.dark .premium-button-secondary:hover {
+  background-color: #404145;
+  border-color: #62646A;
+}
+html.dark .premium-input {
+  background-color: #222325;
+  color: #C5C6C9;
+  border-color: #404145;
+}
+html.dark .premium-input::placeholder { color: #62646A; }
+html.dark .premium-input:focus {
+  border-color: #1DBF73;
+  background-color: #2E2F33;
+}
+
+/* ── Dark mode: specific element overrides ───────────────────────────────── */
+html.dark thead tr { background-color: #222325 !important; }
+html.dark select option { background-color: #2E2F33; color: #C5C6C9; }
+html.dark .backdrop-blur-sm { backdrop-filter: blur(4px); }
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-premium-gray-100 text-premium-gray-700;
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+@layer components {
+  .premium-card {
+    @apply bg-white rounded-[8px] border border-premium-gray-200 transition-shadow duration-200;
+    box-shadow: var(--shadow-premium);
+  }
+  .premium-card:hover {
+    box-shadow: var(--shadow-premium-hover);
+  }
+
+  .premium-button-primary {
+    @apply bg-premium-orange text-white px-4 py-2 rounded-[8px] font-semibold text-sm transition-all duration-200 hover:opacity-90 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer;
+  }
+
+  .premium-button-secondary {
+    @apply bg-white text-premium-gray-700 border border-premium-gray-200 px-4 py-2 rounded-[8px] font-semibold text-sm transition-all duration-200 hover:bg-premium-gray-50 hover:border-premium-gray-300 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer;
+  }
+
+  .premium-input {
+    @apply w-full bg-white border border-premium-gray-200 rounded-[8px] px-4 py-2 text-sm outline-none transition-all duration-200 focus:border-premium-orange focus:ring-2 focus:ring-premium-orange/20 text-premium-gray-700 placeholder:text-premium-gray-400;
+  }
+}
